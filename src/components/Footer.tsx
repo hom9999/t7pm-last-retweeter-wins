@@ -6,6 +6,7 @@ interface FooterProps {
   gamePhase: GamePhase;
   connectionStatus: ConnectionStatus;
   onResetGame: () => void;
+  tweetUrl: string;
 }
 
 /**
@@ -15,9 +16,11 @@ export default function Footer({
   gamePhase,
   connectionStatus,
   onResetGame,
+  tweetUrl,
 }: FooterProps) {
   const { t } = useLanguage();
   const isConnected = connectionStatus === 'connected';
+  const tweetLink = tweetUrl || 'https://x.com/T7PMCOM';
 
   return (
     <Box
@@ -43,7 +46,7 @@ export default function Footer({
         {/* Participate button */}
         <Button
           variant="contained"
-          href="https://x.com/T7PMCOM/status/2056621413172441367"
+          href={tweetLink}
           target="_blank"
           rel="noopener noreferrer"
           sx={{
@@ -121,7 +124,7 @@ export default function Footer({
           {isConnected ? t('footer.dataFromAPI') : t('footer.waitingForBackend')} ·{' '}
           <Box
             component="a"
-            href="https://x.com/T7PMCOM/status/2056621413172441367"
+            href={tweetLink}
             target="_blank"
             rel="noopener noreferrer"
             sx={{ color: 'rgba(245,166,35,0.5)', textDecoration: 'underline' }}

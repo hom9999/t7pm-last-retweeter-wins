@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Box, Typography, Avatar } from '@mui/material';
 import { GameState, RetweetEvent } from '../types';
 import CrownIcon from './CrownIcon';
@@ -106,6 +107,7 @@ function RetweetItem({
 }) {
   const { t } = useLanguage();
   const timeAgo = getTimeAgo(event.timestamp, t);
+  const [avatarError, setAvatarError] = useState(false);
 
   return (
     <Box
@@ -129,8 +131,9 @@ function RetweetItem({
       {/* Avatar */}
       <Box sx={{ position: 'relative' }}>
         <Avatar
-          src={event.avatarUrl}
+          src={avatarError ? undefined : event.avatarUrl}
           alt={event.displayName}
+          onError={() => setAvatarError(true)}
           sx={{
             width: 36,
             height: 36,

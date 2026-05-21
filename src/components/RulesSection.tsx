@@ -1,11 +1,16 @@
 import { Box, Typography, Chip } from '@mui/material';
 import { useLanguage } from '../i18n/LanguageContext';
 
+interface RulesSectionProps {
+  tweetUrl: string;
+}
+
 /**
  * Activity rules and participation requirements section.
  */
-export default function RulesSection() {
+export default function RulesSection({ tweetUrl }: RulesSectionProps) {
   const { t } = useLanguage();
+  const link = tweetUrl || 'https://x.com/T7PMCOM';
 
   const rules = [
     {
@@ -124,7 +129,7 @@ export default function RulesSection() {
           ))}
           <Box
             component="a"
-            href="https://x.com/T7PMCOM/status/2056621413172441367"
+            href={link}
             target="_blank"
             rel="noopener noreferrer"
             sx={{

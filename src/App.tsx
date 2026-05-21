@@ -4,6 +4,7 @@ import CountdownTimer from './components/CountdownTimer';
 import PrizePool from './components/PrizePool';
 import RetweetFeed from './components/RetweetFeed';
 import StatsPanel from './components/StatsPanel';
+import EventTweetCard from './components/EventTweetCard';
 import RulesSection from './components/RulesSection';
 import Footer from './components/Footer';
 import WinnerBanner from './components/WinnerBanner';
@@ -67,6 +68,11 @@ function AppContent() {
             <StatsPanel state={state} />
           </Box>
 
+          {/* Event Tweet Card */}
+          <Box sx={{ mb: { xs: 3, md: 4 } }}>
+            <EventTweetCard state={state} />
+          </Box>
+
           {/* Main Content Grid: Prize Pool + Retweet Feed */}
           <Box
             sx={{
@@ -82,7 +88,7 @@ function AppContent() {
 
           {/* Rules Section */}
           <Box sx={{ mb: { xs: 3, md: 4 } }}>
-            <RulesSection />
+            <RulesSection tweetUrl={state.tweetUrl} />
           </Box>
         </Container>
 
@@ -90,6 +96,7 @@ function AppContent() {
           gamePhase={state.phase}
           connectionStatus={connectionStatus}
           onResetGame={resetGame}
+          tweetUrl={state.tweetUrl}
         />
       </Box>
 

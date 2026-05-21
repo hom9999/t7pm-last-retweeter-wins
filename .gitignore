@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output (built on CI)
+dist/
+
+# Environment files
+.env
+.env.local
+.env.production
+backend/.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Vite
+*.local
+
+# Test
+coverage/
+
+# WorkBuddy
+.workbuddy/
+
+# Netlify
+.netlify/
+
+# Game state (runtime data)
+backend/game_state.json

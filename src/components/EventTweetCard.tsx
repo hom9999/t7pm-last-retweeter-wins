@@ -1,13 +1,25 @@
+import { useState } from 'react';
 import { Box, Typography, Button, Avatar } from '@mui/material';
+import { GameState } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
+
+interface EventTweetCardProps {
+  state: GameState;
+}
 
 /**
  * Displays the actual tweet being monitored for this event.
- * Uses real T7PM tweet data.
+ * Renders dynamically from backend tweet data.
  */
-export default function EventTweetCard() {
+export default function EventTweetCard({ state }: EventTweetCardProps) {
   const { t } = useLanguage();
-  const tweetUrl = 'https://x.com/T7PMCOM/status/2056621413172441367';
+  const tweetUrl = state.tweetUrl || 'https://x.com/T7PMCOM';
+  const [avatarError, setAvatarError] = useState(false);
+
+  // Upgrade tweet author avatar resolution
+  const tweetUserImage = state.tweetUserImage?.includes('_normal.')
+    ? state.tweetUserImage.replace('_normal.', '_bigger.')
+    : state.tweetUserImage;
 
   return (
     <Box
@@ -105,14 +117,14 @@ export default function EventTweetCard() {
         {/* User info */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
           <Avatar
+            src={avatarError ? undefined : tweetUserImage}
+            onError={() => setAvatarError(true)}
             sx={{
               width: 40,
               height: 40,
-              background: 'linear-gradient(135deg, #f5a623, #ff6b35)',
               fontWeight: 900,
               fontSize: '14px',
               fontFamily: '"Orbitron", monospace',
-              color: '#0a0a0f',
             }}
           >
             T7
@@ -120,16 +132,17 @@ export default function EventTweetCard() {
           <Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
               <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#fff' }}>
-                T7PM
+                {state.tweetUserName || 'T7PM'}
               </Typography>
-              {/* Verified badge */}
-              <svg width="16" height="16" viewBox="0 0 22 22" fill="none">
-                <circle cx="11" cy="11" r="11" fill="#1d9bf0" />
-                <path d="M9.5 14.25L6.25 11l1.06-1.06 2.19 2.19 4.69-4.69L15.25 8.5l-5.75 5.75z" fill="white" />
-              </svg>
+              {state.tweetUserVerified && (
+                <svg width="16" height="16" viewBox="0 0 22 22" fill="none">
+                  <circle cx="11" cy="11" r="11" fill="#1d9bf0" />
+                  <path d="M9.5 14.25L6.25 11l1.06-1.06 2.19 2.19 4.69-4.69L15.25 8.5l-5.75 5.75z" fill="white" />
+                </svg>
+              )}
             </Box>
             <Typography sx={{ fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>
-              @T7PMCOM · May 19
+              @{state.tweetUserScreenName || 'T7PMCOM'}
             </Typography>
           </Box>
         </Box>
@@ -141,19 +154,15 @@ export default function EventTweetCard() {
             color: 'rgba(255,255,255,0.85)',
             lineHeight: 1.7,
             whiteSpace: 'pre-wrap',
+            maxHeight: '120px',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
           }}
         >
-          🔥 T7PM Public Beta is now LIVE{'\n'}
-          We&apos;re launching a 7-day &quot;Find Bugs, Earn $USDT&quot; campaign starting May 19 👀{'\n'}
-          Join now to:{'\n'}
-          • Sign up on T7PM{'\n'}
-          • Explore the prediction market{'\n'}
-          • Submit bugs or product feedback{'\n'}
-          • Earn up to 100 $USDT in rewards{'\n'}
-          Whether it&apos;s UI issues, trading bugs…
+          {state.tweetText || ''}
         </Typography>
 
-        {/* Engagement stats (demo) */}
+        {/* Engagement stats */}
         <Box
           sx={{
             display: 'flex',
@@ -164,9 +173,9 @@ export default function EventTweetCard() {
           }}
         >
           {[
-            { label: t('tweetCard.reposts'), value: '—' },
-            { label: t('tweetCard.likes'), value: '—' },
-            { label: t('tweetCard.views'), value: '—' },
+            { label: t('tweetCard.reposts'), value: state.totalRetweets > 0 ? state.totalRetweets.toLocaleString() : '—' },
+            { label: t('tweetCard.likes'), value: state.tweetFavoriteCount > 0 ? state.tweetFavoriteCount.toLocaleString() : '—' },
+            { label: t('tweetCard.views'), value: state.tweetViewCount > 0 ? state.tweetViewCount.toLocaleString() : '—' },
           ].map((stat) => (
             <Box key={stat.label} sx={{ display: 'flex', alignItems: 'baseline', gap: 0.5 }}>
               <Typography

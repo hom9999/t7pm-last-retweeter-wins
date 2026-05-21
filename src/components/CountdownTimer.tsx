@@ -12,10 +12,14 @@ interface CountdownTimerProps {
  */
 export default function CountdownTimer({ state, newRTEvent }: CountdownTimerProps) {
   const { t } = useLanguage();
-  const minutes = Math.floor(state.countdownSeconds / 60);
-  const seconds = state.countdownSeconds % 60;
   const isCritical = state.countdownSeconds < 300 && state.countdownSeconds > 0; // < 5 min
+  const isGrace = state.phase === 'grace';
   const isEnded = state.phase === 'ended';
+
+  // During grace period, show grace countdown
+  const displaySeconds = isGrace ? state.graceRemaining : state.countdownSeconds;
+  const minutes = Math.floor(displaySeconds / 60);
+  const seconds = displaySeconds % 60;
 
   const formatDigit = (n: number): string => n.toString().padStart(2, '0');
 
@@ -38,7 +42,7 @@ export default function CountdownTimer({ state, newRTEvent }: CountdownTimerProp
           width: { xs: '300px', md: '500px' },
           height: { xs: '300px', md: '500px' },
           borderRadius: '50%',
-          background: isCritical
+          background: isCritical || isGrace
             ? 'radial-gradient(circle, rgba(255,59,48,0.15) 0%, transparent 70%)'
             : 'radial-gradient(circle, rgba(245,166,35,0.1) 0%, transparent 70%)',
           filter: 'blur(40px)',
@@ -73,7 +77,7 @@ export default function CountdownTimer({ state, newRTEvent }: CountdownTimerProp
           zIndex: 2,
         }}
       >
-        {isEnded ? `🏆 ${t('countdown.gameOver')}` : `⏱ ${t('countdown.timeRemaining')}`}
+        {isEnded ? `🏆 ${t('countdown.gameOver')}` : isGrace ? `⏳ Grace Period` : `⏱ ${t('countdown.timeRemaining')}`}
       </Typography>
 
       {/* Main countdown digits */}
@@ -119,9 +123,11 @@ export default function CountdownTimer({ state, newRTEvent }: CountdownTimerProp
       >
         {isEnded
           ? t('countdown.lastRetweeterWon')
-          : isCritical
-            ? t('countdown.hurry')
-            : t('countdown.eachRtAdds')}
+          : isGrace
+            ? 'A new RT can extend the countdown!'
+            : isCritical
+              ? t('countdown.hurry')
+              : t('countdown.eachRtAdds')}
       </Typography>
     </Box>
   );

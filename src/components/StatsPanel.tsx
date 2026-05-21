@@ -35,7 +35,7 @@ export default function StatsPanel({ state }: StatsPanelProps) {
     },
     {
       label: t('stats.participants'),
-      value: Math.floor(state.totalRetweets * 0.85).toLocaleString(),
+      value: state.participantCount.toLocaleString(),
       icon: '👥',
       color: '#8b5cf6',
     },
