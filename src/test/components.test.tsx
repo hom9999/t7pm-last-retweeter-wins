@@ -166,24 +166,24 @@ describe('StatsPanel', () => {
 
 describe('RulesSection', () => {
   it('should display "HOW IT WORKS" header', () => {
-    renderWithI18n(<RulesSection />);
+    renderWithI18n(<RulesSection tweetUrl="https://x.com/T7PMCOM/status/123" />);
     expect(screen.getByText('📜 HOW IT WORKS')).toBeInTheDocument();
   });
 
   it('should display all three rules', () => {
-    renderWithI18n(<RulesSection />);
+    renderWithI18n(<RulesSection tweetUrl="https://x.com/T7PMCOM/status/123" />);
     expect(screen.getByText('Countdown')).toBeInTheDocument();
     expect(screen.getByText('Winner Selection')).toBeInTheDocument();
     expect(screen.getByText('Prize Pool Growth')).toBeInTheDocument();
   });
 
   it('should display participation requirements', () => {
-    renderWithI18n(<RulesSection />);
+    renderWithI18n(<RulesSection tweetUrl="https://x.com/T7PMCOM/status/123" />);
     expect(screen.getByText('Participation Requirements')).toBeInTheDocument();
   });
 
   it('should display prize tiers', () => {
-    renderWithI18n(<RulesSection />);
+    renderWithI18n(<RulesSection tweetUrl="https://x.com/T7PMCOM/status/123" />);
     expect(screen.getByText('Prize Tiers')).toBeInTheDocument();
   });
 });
@@ -213,21 +213,21 @@ describe('Header', () => {
 describe('Footer', () => {
   it('should display "Retweet & Win" button', () => {
     renderWithI18n(
-      <Footer gamePhase="running" connectionStatus="connected" onResetGame={() => {}} />
+      <Footer gamePhase="running" connectionStatus="connected" onResetGame={() => {}} tweetUrl="https://x.com/T7PMCOM/status/123" />
     );
     expect(screen.getByText('🔄 Retweet & Win')).toBeInTheDocument();
   });
 
   it('should show "Restart Game" button when game is ended', () => {
     renderWithI18n(
-      <Footer gamePhase="ended" connectionStatus="connected" onResetGame={() => {}} />
+      <Footer gamePhase="ended" connectionStatus="connected" onResetGame={() => {}} tweetUrl="https://x.com/T7PMCOM/status/123" />
     );
     expect(screen.getByText('🔄 Restart Game')).toBeInTheDocument();
   });
 
   it('should not show "Restart Game" button when game is running', () => {
     renderWithI18n(
-      <Footer gamePhase="running" connectionStatus="connected" onResetGame={() => {}} />
+      <Footer gamePhase="running" connectionStatus="connected" onResetGame={() => {}} tweetUrl="https://x.com/T7PMCOM/status/123" />
     );
     expect(screen.queryByText('🔄 Restart Game')).not.toBeInTheDocument();
   });
